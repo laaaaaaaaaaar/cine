@@ -562,4 +562,8 @@ page();if(!location.hash&&!load(DK)&&!load(FK)&&!load(PK)?.v?.name)puertas();
   db.collection('titulos').onSnapshot(s=>{if(!s.docs.length&&s.metadata?.fromCache)return;clearTimeout(t);const first=!ready;ready=true;{const D=s.docs.map(d=>({...d.data(),id:d.id}));L=D.filter(d=>!/^(orden|fama)-/.test(d.id));F=D.filter(d=>d.id.startsWith('fama-'));if(!yendo)pintaCt();OM=Object.fromEntries(D.filter(d=>d.id.startsWith('orden-')&&Array.isArray(d.orden)).map(d=>[d.id,{orden:d.orden.map(String),t:+d.t||0}]))}draw();drawF();
    if(first){const d=load(DK),k=load(FK),f=i=>L.find(b=>b.id===i),q=load(PK),qp=q&&F.find(p=>p.id===q.id);if(q?.v?.name&&(!q.id||qp)){$('hall').hidden=true;abreF();fichaF(qp||null,q.v)}else if(d?.v?.title&&(!d.id||f(d.id)))open(f(d.id)||null,'',d.v);else if(k&&f(k.id))opina(f(k.id),k);}},()=>{clearTimeout(t);no('No puedo abrir tu cine ahora')})
  }catch{clearTimeout(t);no('No puedo abrir tu cine ahora')}})();
-}</script></body></html>
+}</script><script>
+/* al abrir (o volver) mira si hay versión nueva y se actualiza sola, sin tocar los datos */
+{const VER_APP="20261230.2";let ult=0;const libre=()=>!document.querySelector('dialog[open]')&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||''),mira=async()=>{if(document.hidden||Date.now()-ult<6e4)return;ult=Date.now();try{const t=await(await fetch(location.pathname,{cache:'reload'})).text(),n=/VER_APP="([\d.]+)"/.exec(t)?.[1];if(!n||n<=VER_APP||!libre())return;let ya;try{ya=sessionStorage.getItem('ver')===n;sessionStorage.setItem('ver',n)}catch{ya=true}if(!ya)location.reload()}catch{}};setTimeout(mira,900);document.addEventListener('visibilitychange',mira)}
+</script>
+</body></html>
